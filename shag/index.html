@@ -76,6 +76,7 @@ textarea, input[type=text] { width: 100%; border: 1px solid var(--line); backgro
 .trait-row .num { font: 700 1.6rem/1 var(--hand); color: var(--accent); text-align: center; font-variant-numeric: tabular-nums }
 .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; width: 54px }
 .bar i { display: block; height: 100%; background: var(--warm); border-radius: 3px }
+.result-answer { display: block; color: var(--muted); margin: 3px 0 }
 .focus-badge { font-size: .7rem; background: var(--warm); color: var(--paper); border-radius: 999px; padding: 2px 8px; font-weight: 600; white-space: nowrap }
 ul.looks { margin: 0; padding-left: 1.1em; display: grid; gap: 6px }
 details.more { border-top: 1px solid var(--line); padding-top: 8px }
@@ -252,6 +253,7 @@ details.more p { margin-top: 8px }
 <section id="v-traits" hidden>
   <h2>14 особенностей характера</h2>
   <p class="sub">Черты, с которыми часто живут взрослые дети из алкогольных и дисфункциональных семей. Когда-то они помогали выжить. Сейчас их можно мягко пересмотреть.</p>
+  <button class="ghost" id="test-result" hidden>Посмотреть последний результат</button>
   <button class="primary" id="test-start">Пройти тест: что из этого про меня</button>
   <div id="trait-list" class="step"></div>
 </section>
@@ -344,18 +346,18 @@ const TRAITS = [
   "n": 2,
   "s": "Поиск одобрения и потеря себя",
   "looks": [
-   "Прежде чем сказать, что я хочу, я проверяю: а что хотят другие?",
-   "Мне трудно выбрать даже ресторан: «мне всё равно, как ты хочешь».",
-   "Одно критическое замечание перечёркивает десять добрых слов.",
-   "Я подстраиваюсь под разных людей так сильно, что не знаю, какая я на самом деле."
+   "Когда меня спрашивают, чего я хочу, я иногда сначала уточняю, что удобно другим.",
+   "При выборе места для встречи я порой говорю «мне всё равно», хотя у меня есть предпочтение.",
+   "После разговора я иногда прокручиваю в голове, какое впечатление произвожу.",
+   "С некоторыми людьми я так стараюсь подстроиться, что мне трудно понять, чего хочется мне."
   ],
   "th": {
-   "from": "Ребёнку в неблагополучной семье нужно было «быть удобным», чтобы его не трогали или хоть иногда замечали. Любовь давали за поведение, оценки, помощь по дому, а не просто так. Ребёнок усваивает: «Я ценна, только когда мной довольны». Собственные желания становятся опасными или просто не замечаются.",
-   "now": "Чужое одобрение работает как кислород: без него тревожно, с ним ненадолго спокойно. Я угадываю ожидания, говорю «да», когда хочу сказать «нет», и устаю от постоянной настройки на других.",
+   "from": "Привычка подстраиваться может появиться, когда одобрение близких зависело от того, насколько ребёнок соответствовал их ожиданиям. Позже она может закрепиться и в отношениях, где несогласие встречали холодно или с раздражением.",
+   "now": "В одних ситуациях я просто уступаю в мелочах. В других мне трудно сказать, чего я хочу, особенно если я жду неодобрения.",
    "gest": "Слияние (конфлюэнция): граница между «я» и «ты» размыта, я не различаю, где моё желание, а где чужое. Плюс интроекты: «будь хорошей девочкой», «не высовывайся», проглоченные целиком.",
    "yang": "«Поиск одобрения», «Покорность», «Самопожертвование». Не встречена потребность в безусловном принятии и праве на свои желания.",
    "steps": "Шаг 1, признать, что угождение стало неуправляемым и отнимает жизнь. Шаг 4, честно посмотреть, чем я плачу за одобрение.",
-   "imp": "желание нравиться нормально. Проблема в том, что без одобрения я исчезаю. Цель: найти внутренний голос, который скажет «со мной всё в порядке» даже без аплодисментов."
+   "imp": "Можно начать с небольшого выбора. Заметьте, чего хочется вам, прежде чем спрашивать, как будет удобнее другим."
   },
   "ex": [
    "«Чьё это желание?» (письменно, 15 мин). Вспомните 5 решений за последнюю неделю. Для каждого ответьте: «Я это выбрала, потому что хотела я / потому что так хотели другие / не знаю». Посчитайте, сколько было «моих».",
@@ -498,18 +500,18 @@ const TRAITS = [
   "n": 7,
   "s": "Вина, когда защищаю себя",
   "looks": [
-   "Я сказала «нет» и потом весь вечер мучаюсь: «Наверное, я её обидела».",
-   "Когда отстаиваю свои интересы, чувствую себя эгоисткой.",
-   "Я извиняюсь, даже когда ни в чём не виновата.",
-   "Мне легче уступить, чем выдержать чувство вины."
+   "После отказа я иногда ещё думаю, стоило ли согласиться.",
+   "Когда говорю, что мне что-то не подходит, мне бывает неловко, даже если меня поняли.",
+   "Иногда я извиняюсь за отказ и начинаю подробно объяснять его.",
+   "В некоторых разговорах мне проще уступить, чем потом справляться с чувством вины."
   ],
   "th": {
-   "from": "В семье, где взрослые были неустойчивы, любое «нет» ребёнка могло вызвать скандал, слёзы матери или её «болезнь». Ребёнку говорили: «из-за тебя у меня давление», «ты меня в гроб сведёшь». Он усваивает: мои границы причиняют вред другим.",
-   "now": "Вина включается автоматически при любой попытке защитить себя. Это не настоящая вина (за реальный вред), а невротическая: за право быть собой. Чтобы её не чувствовать, мы уступаем, и границы снова нарушаются.",
+   "from": "Такое чувство может закрепиться, если близкие часто реагировали обидой, упрёками или давлением, когда человек отказывался или просил о своём. Это может случаться и в детстве, и во взрослых отношениях.",
+   "now": "После отказа мне иногда хочется передумать, чтобы стало спокойнее. Можно заметить это желание и дать себе время решить, подходит ли мне мой первоначальный ответ.",
    "gest": "Интроекты «хорошие люди не отказывают», «думай сначала о других». Ретрофлексия: вместо того чтобы сказать «нет» другому, я наказываю себя.",
    "yang": "«Покорность», «Самопожертвование», «Пунитивность» (самонаказание).",
    "steps": "Шаг 4 и 10, различать настоящую вину (я причинила вред, нужно возместить) и ложную (я просто позаботилась о себе).",
-   "imp": "чувство вины после «нет» не означает, что вы поступили плохо. Это след старого правила. Его можно почувствовать и всё равно остаться при своём решении."
+   "imp": "Если после отказа появилось чувство вины, можно отдельно спросить себя: что произошло и что я сейчас чувствую?"
   },
   "ex": [
    "«Настоящая или ложная вина?» (письменно, 15 мин). Вспомнить 3 ситуации, где было чувство вины. Для каждой ответить: я причинила реальный вред? Да → что я могу исправить? Нет → чьё правило я нарушила?",
@@ -622,18 +624,18 @@ const TRAITS = [
   "n": 11,
   "s": "Суровость к себе, низкая самоценность",
   "looks": [
-   "Внутри меня постоянно звучит голос: «Опять облажалась», «Могла бы лучше».",
-   "Свои успехи я обесцениваю: «Это ерунда, любой бы смог».",
-   "К другим я снисходительна, а к себе беспощадна.",
-   "Ошибка для меня — катастрофа и доказательство, что я «не такая»."
+   "Когда что-то получается, я быстро замечаю, что можно было сделать лучше.",
+   "На похвалу я иногда отвечаю: «Просто повезло» или «Да там ничего сложного».",
+   "За промах я порой говорю себе что-то резче, чем сказала бы подруге.",
+   "После важной ошибки я иногда долго к ней возвращаюсь и начинаю сомневаться в себе."
   ],
   "th": {
-   "from": "Ребёнок в неблагополучной семье часто слышал критику, стыжение или видел, что его не замечают. Он делает вывод: «Со мной что-то не так». Голос критикующего родителя становится внутренним голосом. Иногда суровость к себе — это попытка опередить чужую критику: «Если я сама себя отругаю, будет не так больно».",
-   "now": "Внутренний Критик говорит голосом родителя и звучит как правда. Он не мотивирует, а парализует: страх ошибки, перфекционизм, откладывание, выгорание. Стыд («я плохая») подменяет вину («я сделала ошибку»).",
+   "from": "Привычка строго оценивать себя может сформироваться там, где ошибки часто критиковали, а усилия редко замечали. Она также может закрепиться позже, например в среде, где от человека постоянно ждут высокого результата.",
+   "now": "Иногда я надолго задерживаюсь на том, что не получилось, и упускаю то, что уже сделано. Из-за этого бывает трудно закончить дело или взяться за новое.",
    "gest": "Интроекты, проглоченные без «пережёвывания»: «ты должна быть лучшей», «не хвастайся». Диалог частей: «собака сверху» (Критик) и «собака снизу» (та, которую ругают).",
    "yang": "«Дефективность / стыд», «Жёсткие стандарты», «Пунитивность». Режимы: «Карающий Критик» и «Здоровый Взрослый».",
    "steps": "Шаг 4, инвентаризация не только недостатков, но и сильных сторон. Шаг 7, смирение — это не унижение себя, а реалистичный взгляд.",
-   "imp": "Критик когда-то пытался защитить. Его не нужно уничтожать, нужно уменьшить его громкость и добавить голос Любящего Родителя."
+   "imp": "После ошибки попробуйте описать, что произошло, и заметить, как вы говорите с собой в этот момент."
   },
   "ex": [
    "«Голос Критика» (письменно, 15 мин). Выписать 10 фраз, которые я себе говорю. Рядом: чей это голос? Сколько мне было лет, когда я его впервые услышала?",
@@ -783,11 +785,11 @@ async function addMonthly(p, e) {
 /* ---------- навигация ---------- */
 const VIEWS = ["home", "diary", "evening", "traits", "test", "trait", "sos", "express", "put", "read", "group", "partners", "thanks"];
 const TAB_OF = { test: "traits", trait: "traits", sos: "home", express: "home", put: "home", read: "home", group: "home", partners: "home" };
-function go(v, arg) {
+function go(v, arg, source) {
   VIEWS.forEach(x => $("v-" + x).hidden = x !== v);
   document.querySelectorAll(".tabbar button").forEach(b => b.setAttribute("aria-selected", b.dataset.go === (TAB_OF[v] || v)));
   window.scrollTo(0, 0);
-  ({ home: renderHome, diary: () => dtab("now"), evening: renderEvening, traits: renderTraits, test: () => startTest(), trait: () => renderTrait(arg), express: () => startExpress(), put: renderPut }[v] || (() => {}))();
+  ({ home: renderHome, diary: () => dtab("now"), evening: renderEvening, traits: renderTraits, test: () => arg ? showFullResult(arg) : startTest(), trait: () => renderTrait(arg, source), express: () => arg ? showExpressResult(arg) : startExpress(), put: renderPut }[v] || (() => {}))();
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { go(b.dataset.go); haptic() } });
 
@@ -812,7 +814,7 @@ async function renderHome() {
     $("home-trait-s").textContent = "черта недели"; $("home-trait").onclick = () => go("trait", focus) }
   else { $("home-trait-t").textContent = "Особенности характера"; $("home-trait-s").textContent = "14 черт · тест"; $("home-trait").onclick = () => go("traits") }
   const ex = await store.json("express", null), hero = $("hero");
-  if (ex) { const z = ZONES[ex.zone]; hero.className = "hero done"; hero.innerHTML = `<span class="label">Ваша главная тема</span><h2>${z ? esc(z.t) : "Результат теста"}</h2><span class="sub">Посмотреть результат ›</span>`; hero.onclick = e => { e.stopPropagation(); go("express"); showExpressResult(ex) }; hero.removeAttribute("data-go") }
+  if (ex) { const z = ZONES[ex.zone]; hero.className = "hero done"; hero.innerHTML = `<span class="label">Ваша главная тема</span><h2>${z ? esc(z.t) : "Результат теста"}</h2><span class="sub">Посмотреть результат ›</span>`; hero.onclick = e => { e.stopPropagation(); go("express", ex) }; hero.removeAttribute("data-go") }
   const st = await putState();
   if (!st) { $("put-btn-t").textContent = "Мой путь на 14 дней"; $("put-btn-s").textContent = ex ? "Начать: одно маленькое задание в день" : "Сначала короткий тест, потом задание на каждый день" }
   else if (st.n > 14) { $("put-btn-t").textContent = "Путь пройден 🌿"; $("put-btn-s").textContent = "14 шагов позади. Посмотреть, что изменилось" }
@@ -986,19 +988,88 @@ function showQ() {
     <ul class="looks">${t.looks.slice(0, 3).map(l => `<li>${esc(l)}</li>`).join("")}</ul>
     <div class="test-opts">${OPTS.map((o, i) => `<button data-a="${i}" aria-pressed="${testA[testI] === i}">${o}</button>`).join("")}</div>
     ${testI ? `<button class="back" id="test-prev">‹ Предыдущий</button>` : ""}`;
-  $("test-body").querySelectorAll("[data-a]").forEach(b => b.onclick = () => { testA[testI] = +b.dataset.a; haptic(); setTimeout(() => { testI++; showQ() }, 180) });
+  $("test-body").querySelectorAll("[data-a]").forEach(b => b.onclick = () => { testA[testI++] = +b.dataset.a; haptic(); showQ() });
   const p = $("test-prev"); if (p) p.onclick = () => { testI--; showQ() };
 }
+// Previous results did not store a questionnaire version.
+const PREVIOUS_TEST_EXAMPLES = {
+  2: ["Прежде чем сказать, что я хочу, я проверяю: а что хотят другие?", "Мне трудно выбрать даже ресторан: «мне всё равно, как ты хочешь».", "Одно критическое замечание перечёркивает десять добрых слов."],
+  7: ["Я сказала «нет» и потом весь вечер мучаюсь: «Наверное, я её обидела».", "Когда отстаиваю свои интересы, чувствую себя эгоисткой.", "Я извиняюсь, даже когда ни в чём не виновата."],
+  11: ["Внутри меня постоянно звучит голос: «Опять облажалась», «Могла бы лучше».", "Свои успехи я обесцениваю: «Это ерунда, любой бы смог».", "К другим я снисходительна, а к себе беспощадна."]
+};
 async function finishTest() {
-  const res = { ts: Date.now(), a: testA }; await store.put("test", res); haptic("success");
-  const top = TRAITS.map((t, i) => [t, testA[i]]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
-  const strong = top.filter(x => x[1] === 2);
-  $("test-body").innerHTML = `<h2>Ваш результат</h2>
-    <p>${strong.length ? `Больше всего откликнулось (${strong.length}):` : top.length ? "Сильных откликов нет, но кое-что знакомо:" : "Ни одна черта не откликнулась сильно. Можно вернуться к тесту позже: иногда черты видны не сразу."}</p>
-    <div class="step">${top.slice(0, 5).map(([t]) => `<button class="card trait-row" data-tr="${t.n}"><span class="num">${t.n}</span><span>${esc(t.s)}</span><span class="go">›</span></button>`).join("")}</div>
-    ${top.length ? `<div class="hint">Это не диагноз, а карта. Выберите одну черту — «черту недели». Неделю читаете теорию, делаете упражнение, а вечером отвечаете на её вопросы.</div>` : ""}
+  const result = { ts: Date.now(), a: testA, version: 2 };
+  $("test-body").textContent = "Сохраняем ответы…";
+  await store.put("test", result);
+  if ($("v-test").hidden || testA !== result.a) return;
+  haptic("success");
+  showFullResult(result);
+}
+async function showFullResult(result) {
+  $("test-bar").style.width = "100%";
+  const body = $("test-body");
+  body.textContent = "Открываем результаты…";
+  const focus = await store.json("focus", null);
+  if ($("v-test").hidden) return;
+  const rows = TRAITS.map((trait, i) => ({ trait, answer: result.a[i] }));
+  const renderRow = ({ trait, answer }) => `<button type="button" class="card trait-row" data-tr="${trait.n}">
+      <span class="num">${trait.n}</span><span>${esc(trait.s)}<small class="result-answer">${esc(OPTS[answer] ?? "Ответ не сохранён")}</small>
+      ${focus === trait.n ? '<span class="focus-badge">Черта недели</span>' : ""}</span><span class="go" aria-hidden="true">›</span></button>`;
+  const strong = rows.filter(row => row.answer === 2);
+  const sometimes = rows.filter(row => row.answer === 1);
+  const other = rows.filter(row => row.answer !== 2 && row.answer !== 1);
+  body.innerHTML = `<h2>Результаты теста</h2>
+    <p class="hint">Выберите черту недели, за которой вам сейчас хочется понаблюдать. В её карточке есть упражнения, а вопросы появятся в разделе «Вечер».</p>
+    ${strong.length ? `<h3>Очень про меня</h3><div class="step">${strong.map(renderRow).join("")}</div>` : ""}
+    ${sometimes.length ? `<h3>Иногда</h3><div class="step">${sometimes.map(renderRow).join("")}</div>` : ""}
+    ${!strong.length && !sometimes.length ? "<p>Сейчас ни одна черта не откликнулась.</p>" : ""}
+    ${other.length ? `<details class="card"${other.some(row => row.trait.n === focus) ? " open" : ""}><summary>Остальные ответы (${other.length})</summary><div class="step">${other.map(renderRow).join("")}</div></details>` : ""}
+    <div class="card">
+      <h3>Для встречи с психологом</h3>
+      <p class="sub">Сохраните опросник с вашими ответами или поделитесь им через приложение, которое вы выберете.</p>
+      <button type="button" class="ghost" id="download-answers">Скачать ответы</button>
+      <button type="button" class="ghost" id="share-answers" hidden>Поделиться ответами</button>
+      <div role="status" id="export-status"></div>
+    </div>
     <button class="ghost" data-go="traits">Все 14 черт</button>`;
-  $("test-body").querySelectorAll("[data-tr]").forEach(b => b.onclick = () => go("trait", +b.dataset.tr));
+  body.querySelectorAll("[data-tr]").forEach(button => button.onclick = () => go("trait", +button.dataset.tr, { view: "test", result }));
+  bindAnswerExport(result, rows);
+}
+function bindAnswerExport(result, rows) {
+  const date = new Date(result.ts).toLocaleDateString("ru-RU");
+  const sections = rows.map(({ trait, answer }) => {
+    const examples = (!result.version && PREVIOUS_TEST_EXAMPLES[trait.n]) || trait.looks.slice(0, 3);
+    return [`${trait.n}. ${trait.s}`, ...examples.map(example => "• " + example),
+      `Ответ: ${OPTS[answer] ?? "Ответ не сохранён"}`].join("\n");
+  });
+  const contents = ["Шаг · опросник «14 черт»", `Дата прохождения: ${date}`, ...sections].join("\n\n");
+  const file = new File(["\uFEFF", contents, "\n"], "shag-otvety.txt", { type: "text/plain;charset=utf-8" });
+  $("download-answers").onclick = () => {
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = file.name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  };
+  const share = $("share-answers");
+  const payload = { files: [file] };
+  if (!navigator.share || !navigator.canShare?.(payload)) return;
+  share.hidden = false;
+  const status = $("export-status");
+  share.onclick = async () => {
+    share.disabled = true;
+    status.textContent = "";
+    try {
+      await navigator.share(payload);
+    } catch (error) {
+      if (error.name !== "AbortError") status.textContent = "Скачайте файл и прикрепите его в чате с психологом.";
+    } finally {
+      share.disabled = false;
+    }
+  };
 }
 $("test-start").onclick = () => go("test");
 
@@ -1069,14 +1140,16 @@ function showExpressResult(res) {
     <button class="ghost" data-go="test">Полный тест: 14 черт</button>
     <button class="ghost" id="ex-again">Пройти заново</button>
     <p class="hint">Это не диагноз, а карта: подсказка, с чего начать. Если тяжело прямо сейчас — кнопка «Накрыло» на главном экране.</p>`;
-  $("ex-body").querySelectorAll("[data-tr]").forEach(b => b.onclick = () => go("trait", +b.dataset.tr));
-  const f = $("ex-focus"); if (f) f.onclick = async () => { await store.put("focus", top[0]); haptic("success"); go("trait", top[0]) };
+  $("ex-body").querySelectorAll("[data-tr]").forEach(b => b.onclick = () => go("trait", +b.dataset.tr, { view: "express", result: res }));
+  const f = $("ex-focus"); if (f) f.onclick = async () => { await store.put("focus", top[0]); haptic("success"); go("trait", top[0], { view: "express", result: res }) };
   $("ex-again").onclick = startExpress;
 }
 
 /* ---------- ЧЕРТЫ ---------- */
 async function renderTraits() {
   const [res, focus] = await Promise.all([store.json("test", null), store.json("focus", null)]);
+  $("test-result").hidden = !res;
+  $("test-result").onclick = res ? () => go("test", res) : null;
   $("test-start").textContent = res ? "Пройти тест заново" : "Пройти тест: что из этого про меня";
   $("trait-list").innerHTML = TRAITS.map((t, i) => { const a = res ? res.a[i] : null;
     return `<button class="card trait-row" data-tr="${t.n}"><span class="num">${t.n}</span><span>${esc(t.s)}</span>
@@ -1084,14 +1157,15 @@ async function renderTraits() {
   $("trait-list").querySelectorAll("[data-tr]").forEach(b => b.onclick = () => go("trait", +b.dataset.tr));
 }
 const TF = [["event", "Событие (детство или взрослая жизнь)"], ["why", "Почему это произошло, как я это тогда поняла"], ["feel", "Что я чувствовала"], ["body", "Что было в теле"], ["now", "Как черта проявляется сейчас"], ["phrase", "Поддерживающая фраза себе"]];
-async function renderTrait(n) {
+async function renderTrait(n, source) {
   const t = TRAITS[n - 1], focus = await store.json("focus", null), rows = await store.json("rows" + n, []);
   const th = t.th, para = s => esc(s);
-  $("v-trait").innerHTML = `<button class="back" data-go="traits">‹ Все черты</button>
+  $("v-trait").innerHTML = `<button class="back" id="trait-back">‹ ${source ? "К результатам теста" : "Все черты"}</button>
     <span class="label">Черта ${n} из 14</span><h2>${esc(t.s)}</h2>
     <button class="${focus === n ? "ghost" : "primary"}" id="focus-btn">${focus === n ? "✓ Это моя черта недели" : "Сделать чертой недели"}</button>
+    <div role="status"></div>
     <div class="card"><span class="label">Как это выглядит</span><ul class="looks">${t.looks.map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>
-    <div class="card"><span class="label">Откуда это</span><p>${para(th.from)}</p><span class="label" style="margin-top:6px">Как это работает сейчас</span><p>${para(th.now)}</p>
+    <div class="card"><span class="label">Как это может сформироваться</span><p>${para(th.from)}</p><span class="label" style="margin-top:6px">Как это работает сейчас</span><p>${para(th.now)}</p>
       <div class="hint">${para(th.imp)}</div>
       <details class="more"><summary>Для любознательных: гештальт, схемы, 12 шагов</summary><p><b>Гештальт.</b> ${para(th.gest)}</p><p><b>Схема-терапия Янга.</b> ${para(th.yang)}</p><p><b>12 шагов.</b> ${para(th.steps)}</p></details></div>
     <div class="card"><span class="label">Упражнения</span>${t.ex.map(x => `<p class="ex-item">${esc(x)}</p>`).join("")}</div>
@@ -1104,7 +1178,20 @@ async function renderTrait(n) {
     <div class="card"><span class="label">Каждый вечер на этой неделе</span><ul class="looks">${t.inv.map(q => `<li>${esc(q)}</li>`).join("")}</ul>
       <p class="sub">Если черта выбрана чертой недели, эти вопросы появятся во «Вечерних 5 минутах».</p></div>
     <p class="care">После письменных заданий положите руку на грудь, сделайте 3 медленных выдоха, оглядитесь и назовите 5 предметов вокруг.</p>`;
-  $("focus-btn").onclick = async () => { await store.put("focus", focus === n ? null : n); haptic("success"); renderTrait(n) };
+  $("trait-back").onclick = () => source ? go(source.view, source.result) : go("traits");
+  const focusButton = $("focus-btn");
+  let selected = focus;
+  focusButton.onclick = async () => {
+    focusButton.disabled = true;
+    const next = selected === n ? null : n;
+    await store.put("focus", next);
+    selected = await store.json("focus", null);
+    focusButton.disabled = false;
+    focusButton.className = selected === n ? "ghost" : "primary";
+    focusButton.textContent = selected === n ? "✓ Это моя черта недели" : "Сделать чертой недели";
+    focusButton.nextElementSibling.textContent = selected === next ? "" : "Не удалось сохранить выбор. Попробуйте ещё раз.";
+    if (selected === next) haptic("success");
+  };
   const drawRows = r => $("r-list").innerHTML = r.map(x => `<div class="card" style="background:var(--paper)">${TF.filter(([k]) => x[k] && k !== "phrase").map(([k, l]) => `<div><span class="label">${l}</span><p>${esc(x[k])}</p></div>`).join("")}${x.phrase ? `<p class="quote">«${esc(x.phrase)}»</p>` : ""}</div>`).reverse().join("");
   drawRows(rows);
   $("r-save").onclick = async () => {
