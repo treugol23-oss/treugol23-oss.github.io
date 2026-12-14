@@ -1185,7 +1185,7 @@ async function renderTraits() {
       ${focus === t.n ? `<span class="focus-badge">неделя</span>` : a != null ? `<span class="bar" title="${OPTS[a]}"><i style="width:${a * 50}%"></i></span>` : `<span class="go">›</span>`}</button>` }).join("");
   $("trait-list").querySelectorAll("[data-tr]").forEach(b => b.onclick = () => go("trait", +b.dataset.tr));
 }
-const TF = [["event", "Событие (детство или взрослая жизнь)"], ["why", "Почему это произошло, как я это тогда поняла"], ["feel", "Какие чувства у меня были?"], ["body", "Что было в теле"], ["now", "Как черта проявляется сейчас"], ["phrase", "Поддерживающая фраза себе"]];
+const TF = [["event", "Событие (детство или взрослая жизнь)"], ["why", "Почему это произошло? Как это выглядело для меня тогда?"], ["feel", "Какие чувства у меня были?"], ["body", "Что было в теле"], ["now", "Как черта проявляется сейчас"], ["phrase", "Поддерживающая фраза себе"]];
 async function renderTrait(n, source) {
   const t = TRAITS[n - 1], focus = await store.json("focus", null), rows = await store.json("rows" + n, []);
   const th = t.th, para = s => esc(s);
