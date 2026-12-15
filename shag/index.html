@@ -154,6 +154,7 @@ details.more p { margin-top: 8px }
 <section id="v-home">
   <h1 id="hello">Привет!</h1>
   <button class="hero" id="hero" data-go="express"><h2>Один шаг к себе</h2><p>Все мы родом из детства: наш характер во многом складывается из того, чему нас научили. Узнайте за 2 минуты, что из прошлого опыта сильнее всего влияет на вас сейчас, — и пройдите путь на 14 дней маленькими шагами.</p><span class="cta">Пройти тест</span></button>
+  <button class="ghost" id="home-express-result" hidden>Посмотреть результат теста</button>
   <button class="main-btn" id="put-btn" data-go="put"><span class="i">👣</span><span><b id="put-btn-t">Идти самостоятельно</b><small id="put-btn-s">Одно маленькое задание каждый день</small></span><span class="go">›</span></button>
   <button class="main-btn" data-go="psychologist"><span class="i" aria-hidden="true">🤝</span><span><b>Идти с психологом</b><small>Индивидуальные встречи онлайн</small></span><span class="go" aria-hidden="true">›</span></button>
   <div class="grid">
@@ -848,8 +849,10 @@ async function renderHome() {
   if (focus) { const t = TRAITS[focus - 1]; $("home-trait-t").textContent = t.s.split(/[,:]/)[0];
     $("home-trait-s").textContent = "черта недели"; $("home-trait").onclick = () => go("trait", focus) }
   else { $("home-trait-t").textContent = "Особенности характера"; $("home-trait-s").textContent = "14 черт · тест"; $("home-trait").onclick = () => go("traits") }
-  const ex = await store.json("express", null), hero = $("hero");
-  if (ex) { const z = ZONES[ex.zone]; hero.className = "hero done"; hero.innerHTML = `<span class="label">Ваша главная тема</span><h2>${z ? esc(z.t) : "Результат теста"}</h2><span class="sub">Посмотреть результат ›</span>`; hero.onclick = e => { e.stopPropagation(); go("express", ex) }; hero.removeAttribute("data-go") }
+  const ex = await store.json("express", null);
+  const resultButton = $("home-express-result");
+  resultButton.hidden = !ex;
+  resultButton.onclick = ex ? () => go("express", ex) : null;
   const st = await putState();
   if (!st) $("put-btn-s").textContent = "Мой путь на 14 дней";
   else if (st.n > 14) $("put-btn-s").textContent = "Путь пройден · посмотреть итоги";
