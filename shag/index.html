@@ -113,14 +113,6 @@ details.more p { margin-top: 8px }
 .hero { background: var(--accent); color: var(--paper); border: 0; border-radius: 20px; padding: 22px 20px; display: grid; gap: 10px; text-align: left; cursor: pointer; width: 100% }
 .hero h2 { font: 700 2rem/1.05 var(--hand); margin: 0; color: var(--paper) }
 .hero p { margin: 0; opacity: .9 } .hero .cta { justify-self: start; background: var(--paper); color: var(--accent); border-radius: 999px; padding: 8px 16px; font-weight: 600 }
-.hero.done { background: var(--card); color: inherit; border: 1px solid var(--line) } .hero.done h2 { color: inherit; font-size: 1.4rem }
-.ex-q { font: 600 1.35rem/1.3 var(--body); margin: 8px 0 4px }
-.ex-opts { display: grid; gap: 8px } .ex-opts button { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 14px; font-size: 1rem; cursor: pointer; text-align: left }
-.ex-opts button[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent) }
-.zone { border-radius: 18px; padding: 18px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 8px }
-.zone h2 { font: 700 1.7rem/1.1 var(--hand); margin: 0 }
-.bars { display: grid; gap: 6px; font-size: .9rem } .bars div { display: grid; grid-template-columns: 1fr 90px; gap: 8px; align-items: center }
-.bars i { display: block; height: 8px; border-radius: 4px; background: var(--sage) }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
 .pl { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 10px 14px; display: grid; justify-items: center; gap: 6px; text-align: center; min-height: 128px; align-content: center; cursor: pointer; color: inherit; text-decoration: none; font: inherit }
 .pl .i { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 1.5rem; background: var(--accent-soft) }
@@ -153,8 +145,8 @@ details.more p { margin-top: 8px }
 <!-- СЕГОДНЯ -->
 <section id="v-home">
   <h1 id="hello">Привет!</h1>
-  <button class="hero" id="hero" data-go="express"><h2>Один шаг к себе</h2><p>Все мы родом из детства: наш характер во многом складывается из того, чему нас научили. Узнайте за 2 минуты, что из прошлого опыта сильнее всего влияет на вас сейчас, — и пройдите путь на 14 дней маленькими шагами.</p><span class="cta">Пройти тест</span></button>
-  <button class="ghost" id="home-express-result" hidden>Посмотреть результат теста</button>
+  <button class="hero" id="hero" data-go="test"><h2>Один шаг к себе</h2><p>Пройдите тест по 14 особенностям характера. Вы сможете выбрать черту недели, начать самостоятельный маршрут или обсудить ответы с психологом.</p><span class="cta">Пройти тест</span></button>
+  <button class="ghost" id="home-test-result" hidden>Посмотреть результат теста</button>
   <button class="main-btn" id="put-btn" data-go="put"><span class="i">👣</span><span><b id="put-btn-t">Идти самостоятельно</b><small id="put-btn-s">Одно маленькое задание каждый день</small></span><span class="go">›</span></button>
   <button class="main-btn" data-go="psychologist"><span class="i" aria-hidden="true">🤝</span><span><b>Идти с психологом</b><small>Индивидуальные встречи онлайн</small></span><span class="go" aria-hidden="true">›</span></button>
   <div class="grid">
@@ -298,12 +290,6 @@ details.more p { margin-top: 8px }
   <button class="back" data-go="traits">‹ Все черты</button>
   <div class="progress"><i id="test-bar"></i></div>
   <div id="test-body" class="test-q"></div>
-</section>
-
-<section id="v-express" hidden>
-  <button class="back" data-go="home">‹ Назад</button>
-  <div class="progress"><i id="ex-bar"></i></div>
-  <div id="ex-body" class="step" style="gap:14px"></div>
 </section>
 
 <section id="v-trait" hidden></section>
@@ -815,8 +801,8 @@ async function addMonthly(p, e) {
 }
 
 /* ---------- навигация ---------- */
-const VIEWS = ["home", "diary", "evening", "traits", "test", "trait", "sos", "express", "put", "read", "group", "partners", "psychologist", "thanks", "feedback"];
-const TAB_OF = { test: "traits", trait: "traits", sos: "home", express: "home", put: "home", read: "home", group: "home", partners: "home", psychologist: "home", feedback: "home" };
+const VIEWS = ["home", "diary", "evening", "traits", "test", "trait", "sos", "put", "read", "group", "partners", "psychologist", "thanks", "feedback"];
+const TAB_OF = { test: "traits", trait: "traits", sos: "home", put: "home", read: "home", group: "home", partners: "home", psychologist: "home", feedback: "home" };
 function go(v, arg, source) {
   if (v === "feedback") {
     const frame = $("feedback-frame");
@@ -825,7 +811,7 @@ function go(v, arg, source) {
   VIEWS.forEach(x => $("v-" + x).hidden = x !== v);
   document.querySelectorAll(".tabbar button").forEach(b => b.setAttribute("aria-selected", b.dataset.go === (TAB_OF[v] || v)));
   window.scrollTo(0, 0);
-  ({ home: renderHome, diary: () => dtab("now"), evening: renderEvening, traits: renderTraits, test: () => arg ? showFullResult(arg) : startTest(), trait: () => renderTrait(arg, source), express: () => arg ? showExpressResult(arg) : startExpress(), put: renderPut }[v] || (() => {}))();
+  ({ home: renderHome, diary: () => dtab("now"), evening: renderEvening, traits: renderTraits, test: () => arg ? showFullResult(arg) : startTest(), trait: () => renderTrait(arg, source), put: renderPut }[v] || (() => {}))();
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { go(b.dataset.go); haptic() } });
 
@@ -849,11 +835,11 @@ async function renderHome() {
   if (focus) { const t = TRAITS[focus - 1]; $("home-trait-t").textContent = t.s.split(/[,:]/)[0];
     $("home-trait-s").textContent = "черта недели"; $("home-trait").onclick = () => go("trait", focus) }
   else { $("home-trait-t").textContent = "Особенности характера"; $("home-trait-s").textContent = "14 черт · тест"; $("home-trait").onclick = () => go("traits") }
-  const ex = await store.json("express", null);
-  const resultButton = $("home-express-result");
-  resultButton.hidden = !ex;
-  resultButton.onclick = ex ? () => go("express", ex) : null;
-  const st = await putState();
+  const test = await store.json("test", null);
+  const resultButton = $("home-test-result");
+  resultButton.hidden = !test;
+  resultButton.onclick = test ? () => go("test", test) : null;
+  const st = await putState(test);
   if (!st) $("put-btn-s").textContent = "Мой путь на 14 дней";
   else if (st.n > 14) $("put-btn-s").textContent = "Путь пройден · посмотреть итоги";
   else $("put-btn-s").textContent = st.today ? "Шаг на сегодня сделан" : `Мой шаг на сегодня · день ${st.n}`;
@@ -866,27 +852,57 @@ $("share").onclick = async () => { const t = "«Шаг» — маленький 
   try { await navigator.clipboard.writeText(SITE); $("share").querySelector(".sub").textContent = "Ссылка скопирована ✓" } catch {} };
 /* ---------- ПУТЬ 14 ДНЕЙ ---------- */
 const STAGE = n => n <= 4 ? "Заметить" : n <= 8 ? "Понять" : n <= 12 ? "Сделать шаг" : "Подвести итог";
-async function putState() {
-  const ex = await store.json("express", null);
-  if (!ex || !ex.zone || !PUT[ex.zone]) return null;
-  let p = await store.json("put", null);
-  if (!p || p.zone !== ex.zone) { p = { zone: ex.zone, done: [] }; await store.put("put", p) }
-  const today = p.done.length && dayKey(p.done[p.done.length - 1]) === dayKey(Date.now());
-  const n = today ? p.done.length : p.done.length + 1;
-  return { p, n, today, zone: PUT[ex.zone], day: PUT[ex.zone].days[Math.min(n, 14) - 1] };
+const ROUTE_TRAITS = {"rel":[2,4,9,12],"anx":[1,3,8,14],"all":[5,6,7],"self":[10,11,13]};
+function recommendedRoutes(test) {
+  const score = Object.entries(ROUTE_TRAITS).map(([zone, traits]) => [
+    zone, traits.reduce((sum, n) => sum + (test.a[n - 1] ?? 0), 0) / traits.length
+  ]);
+  const best = Math.max(...score.map(([, value]) => value));
+  return score.filter(([, value]) => value === best).map(([zone]) => zone);
+}
+async function putState(test) {
+  const saved = await store.json("put", null);
+  let p = saved && PUT[saved.zone] && Array.isArray(saved.done) ? saved : null;
+  if (!p?.done.length && (!p || (test && p.testTs !== test.ts))) {
+    // Older users can still open the route offered by their previous quiz.
+    const options = test ? recommendedRoutes(test) : [(await store.json("express", null))?.zone];
+    const zone = options.length === 1 && options[0];
+    p = PUT[zone] ? { zone, done: [], testTs: test?.ts } : null;
+  }
+  if (!p) return null;
+  const today = Boolean(p.done.length && dayKey(p.done[p.done.length - 1]) === dayKey(Date.now()));
+  const n = p.done.length === 14 ? 15 : today ? p.done.length : p.done.length + 1;
+  return { p, n, today, zone: PUT[p.zone], day: PUT[p.zone].days[Math.min(n, 14) - 1] };
 }
 async function renderPut() {
-  const el = $("put-body"), st = await putState();
-  if (!st) { el.innerHTML = `<h2>Мой путь на 14 дней</h2><p>Каждый день одно маленькое задание на 3–5 минут. Чтобы подобрать задания именно вам, сначала пройдите короткий тест: 14 фраз, 2 минуты.</p><button class="primary" data-go="express">Пройти тест</button>`; return }
+  const el = $("put-body");
+  const test = await store.json("test", null);
+  const st = await putState(test);
+  if ($("v-put").hidden) return;
+  if (!st && !test) {
+    el.innerHTML = `<h2>Мой путь на 14 дней</h2><p>Пройдите тест по 14 особенностям характера, чтобы подобрать маршрут с одним маленьким заданием в день.</p><button class="primary" data-go="test">Пройти тест</button>`;
+    return;
+  }
+  if (!st) {
+    const options = recommendedRoutes(test);
+    el.innerHTML = `<h2>С какой темы хочется начать?</h2><p>Выберите тему для самостоятельного маршрута. Каждый день вас ждёт одно небольшое задание.</p>
+      ${options.map(zone => `<button class="ghost" data-route="${zone}">${esc(PUT[zone].t)}</button>`).join("")}`;
+    el.querySelectorAll("[data-route]").forEach(button => button.onclick = async () => {
+      el.querySelectorAll("[data-route]").forEach(option => option.disabled = true);
+      await store.put("put", { zone: button.dataset.route, done: [], testTs: test.ts });
+      renderPut();
+    });
+    return;
+  }
   const dots = `<div class="dots">${Array.from({ length: 14 }, (_, i) => `<i class="${i < st.p.done.length ? "d" : i === st.n - 1 && !st.today ? "c" : ""}"></i>`).join("")}</div>`;
   const past = st.p.done.length ? `<details class="more"><summary>Пройденные шаги (${st.p.done.length})</summary><div class="put-list" style="margin-top:8px">${st.p.done.map((ts, i) => `<div><span class="n">${i + 1}</span><span>${esc(st.zone.days[i][0])}</span></div>`).join("")}</div></details>` : "";
   if (st.n > 14) { el.innerHTML = `<div class="put-card"><span class="label">Тема: ${esc(st.zone.t)}</span><h2>Путь пройден 🌿</h2>${dots}<p>Вы сделали 14 шагов. Это много. Пройдите тест ещё раз и посмотрите, что изменилось.</p></div>
-    <button class="primary" data-go="express">Пройти тест снова</button><button class="ghost" id="put-reset">Начать путь заново</button>${past}`;
-    $("put-reset").onclick = async () => { await store.put("put", { zone: st.p.zone, done: [] }); renderPut() }; return }
+    <button class="primary" data-go="test">Пройти тест снова</button><button class="ghost" id="put-reset">Начать путь заново</button>${past}`;
+    $("put-reset").onclick = async () => { await store.put("put", { ...st.p, done: [], testTs: test?.ts }); renderPut() }; return }
   el.innerHTML = `<div class="put-card"><span class="label">День ${st.n} из 14 · ${STAGE(st.n)} · ${esc(st.zone.t)}</span><h2>${esc(st.day[0])}</h2><p>${esc(st.day[1])}</p>${dots}</div>
     ${st.today ? `<div class="toast"><b>Шаг на сегодня сделан ✓</b><span>Следующий откроется завтра. Если хочется, запишите, что вы почувствовали.</span></div><button class="ghost" data-go="diary">Что я чувствую</button>`
                : `<button class="primary" id="put-done">Сделано ✓</button><p class="sub">Не получилось сегодня — ничего страшного. Задание подождёт до завтра.</p>`}${past}`;
-  const b = $("put-done"); if (b) b.onclick = async () => { st.p.done.push(Date.now()); await store.put("put", st.p); haptic("success"); renderPut() };
+  const b = $("put-done"); if (b) b.onclick = async () => { b.disabled = true; st.p.done.push(Date.now()); await store.put("put", st.p); haptic("success"); renderPut() };
 }
 
 /* ---------- ДНЕВНИК ---------- */
@@ -1057,6 +1073,12 @@ async function showFullResult(result) {
   const sometimes = rows.filter(row => row.answer === 1);
   const other = rows.filter(row => row.answer !== 2 && row.answer !== 1);
   body.innerHTML = `<h2>Результаты теста</h2>
+    <div class="card">
+      <h3>Как хотите продолжить?</h3>
+      <button class="primary" data-go="put">Начать самостоятельный маршрут</button>
+      <button class="ghost" data-go="psychologist">Обсудить ответы с психологом</button>
+      <p class="sub">Скачать ответы для встречи можно ниже.</p>
+    </div>
     <p class="hint">Выберите черту недели, за которой вам сейчас хочется понаблюдать. В её карточке есть упражнения, а вопросы появятся в разделе «Вечер».</p>
     ${strong.length ? `<h3>Очень про меня</h3><div class="step">${strong.map(renderRow).join("")}</div>` : ""}
     ${sometimes.length ? `<h3>Иногда</h3><div class="step">${sometimes.map(renderRow).join("")}</div>` : ""}
@@ -1111,77 +1133,6 @@ function bindAnswerExport(result, rows) {
 }
 $("test-start").onclick = () => go("test");
 
-
-/* ---------- ЭКСПРЕСС-ТЕСТ «Один шаг к себе» ---------- */
-const EXQ = [
-  [1, "Рядом с начальником или «важным» человеком я теряюсь и становлюсь тише"],
-  [2, "Мне важнее, что обо мне подумают, чем собственные желания"],
-  [3, "Чужое недовольство выбивает меня из колеи, и мне нужно время, чтобы прийти в себя"],
-  [4, "Я сильнее привязываюсь к людям, которым могу помочь"],
-  [5, "В дружбе или романтических отношениях мне часто кажется, что от меня мало что зависит"],
-  [6, "Мне легче решать чужие проблемы, чем разбираться со своими"],
-  [7, "Когда я отстаиваю свои интересы вместо того, чтобы уступить, я потом испытываю чувство вины"],
-  [8, "Когда в жизни всё спокойно, мне становится скучно или тревожно, и я замечаю, что меня снова тянет в ситуации, где есть драма или кризисы"],
-  [9, "Когда мне кого-то жаль, я могу принять это за близость, и мне хочется «спасти» этого человека"],
-  [10, "На вопрос «что ты сейчас чувствуешь?» мне трудно ответить"],
-  [11, "Я гораздо строже к себе, чем к другим. Я могу простить другим ошибки, за которые себя ещё долго ругаю."],
-  [12, "Когда близкий человек отдаляется, я боюсь остаться в одиночестве. Из-за этого я держусь за отношения, даже если мне в них плохо."],
-  [13, "Я хочу, чтобы у меня всё было по-другому, но замечаю, что в своих отношениях повторяю привычные модели поведения из моей семьи."],
-  [14, "То, что другие говорят или делают, часто задаёт тон моим поступкам. Только потом я замечаю, что мне хотелось действовать по-другому."]
-];
-const ZONES = {
-  rel: { t: "Отношения и зависимость", tr: [2, 4, 9, 12],
-    txt: "Вы много вкладываете в других и легко теряете себя рядом с близким человеком. Это не слабость: так когда-то удавалось сохранить связь.",
-    step: "Сегодня один раз, прежде чем ответить другому, спросите себя: «А чего хочу я?» Запишите ответ в дневник." },
-  anx: { t: "Тревога и страх", tr: [1, 3, 8, 14],
-    txt: "Нервная система привыкла быть настороже и ждать подвоха. Когда-то это защищало. Сейчас эту настороженность можно постепенно отпускать.",
-    step: "Когда сегодня станет тревожно: пять медленных выдохов и три вещи, которые вы видите вокруг. Тревога — сигнал, а не приказ." },
-  all: { t: "Всё на мне", tr: [5, 6, 7],
-    txt: "Вы привыкли отвечать за всех, а о себе вспоминать в последнюю очередь. И чувствовать вину, когда выбираете себя.",
-    step: "Найдите сегодня одно дело, которое не ваше, и не берите его на себя. Просто заметьте, что почувствуете." },
-  self: { t: "Самооценка и чувства", tr: [10, 11, 13],
-    txt: "Внутренний критик звучит громко, а собственные чувства часто приглушены. Их можно услышать заново — без спешки.",
-    step: "Вечером напишите себе одну фразу так, как написали бы близкому человеку после трудного дня." }
-};
-const EXO = ["Да, это про меня", "Иногда", "Нет"], EXV = [2, 1, 0];
-let exI = 0, exA = [];
-function startExpress() { exI = 0; exA = []; showEx() }
-function showEx() {
-  $("ex-bar").style.width = (exI / EXQ.length * 100) + "%";
-  if (exI >= EXQ.length) return finishExpress();
-  $("ex-body").innerHTML = `<span class="label">${exI + 1} из ${EXQ.length}</span><p class="ex-q">${esc(EXQ[exI][1])}</p>
-    <div class="ex-opts">${EXO.map((o, i) => `<button data-a="${i}" aria-pressed="${exA[exI] === EXV[i]}">${o}</button>`).join("")}</div>
-    ${exI ? `<button class="back" id="ex-prev">‹ Предыдущий</button>` : `<p class="hint">Отвечайте первым, что пришло в голову. Правильных ответов нет.</p>`}`;
-  $("ex-body").querySelectorAll("[data-a]").forEach(b => b.onclick = () => { exA[exI] = EXV[+b.dataset.a]; haptic(); setTimeout(() => { exI++; showEx() }, 180) });
-  const p = $("ex-prev"); if (p) p.onclick = () => { exI--; showEx() };
-}
-async function finishExpress() {
-  const byTrait = {}; EXQ.forEach(([n], i) => byTrait[n] = exA[i] || 0);
-  const score = Object.fromEntries(Object.entries(ZONES).map(([k, z]) => [k, z.tr.reduce((s, n) => s + byTrait[n], 0) / (z.tr.length * 2)]));
-  const zone = Object.keys(score).sort((a, b) => score[b] - score[a])[0];
-  const res = { ts: Date.now(), a: byTrait, score, zone: score[zone] > 0 ? zone : null };
-  await store.put("express", res); goal("express_done"); haptic("success"); showExpressResult(res);
-}
-function showExpressResult(res) {
-  $("ex-bar").style.width = "100%";
-  const z = res.zone && ZONES[res.zone];
-  if (!z) { $("ex-body").innerHTML = `<div class="zone"><h2>Сейчас ничего не откликнулось</h2><p>Так бывает: иногда черты видны не сразу. Можно вернуться к тесту позже или пройти полный тест по 14 чертам.</p></div>
-    <button class="ghost" data-go="test">Полный тест: 14 черт</button><button class="ghost" id="ex-again">Пройти заново</button>`; $("ex-again").onclick = startExpress; return }
-  const top = z.tr.filter(n => res.a[n] > 0).sort((a, b) => res.a[b] - res.a[a]).slice(0, 3);
-  $("ex-body").innerHTML = `<div class="zone"><span class="label">Ваша главная тема</span><h2>${esc(z.t)}</h2><p>${esc(z.txt)}</p>
-      ${top.length ? `<span class="label">Сильнее всего откликнулось</span>${top.map(n => `<button class="card trait-row" data-tr="${n}"><span class="num">${n}</span><span>${esc(TRAITS[n - 1].s)}</span><span class="go">›</span></button>`).join("")}` : ""}</div>
-    <div class="card"><span class="label">Ваш первый шаг · 3 минуты сегодня</span><p>${esc(z.step)}</p></div>
-    <div class="card"><span class="label">Все зоны</span><div class="bars">${Object.entries(ZONES).map(([k, x]) => `<div><span>${esc(x.t)}</span><i style="width:${Math.max(4, Math.round(res.score[k] * 90))}px"></i></div>`).join("")}</div></div>
-    <button class="primary" data-go="put">Начать путь на 14 дней</button>
-    ${top.length ? `<button class="ghost" id="ex-focus">Сделать «${esc(TRAITS[top[0] - 1].s.split(/[,:]/)[0])}» чертой недели</button>` : ""}
-    <button class="ghost" data-go="diary">Записать, что я сейчас чувствую</button>
-    <button class="ghost" data-go="test">Полный тест: 14 черт</button>
-    <button class="ghost" id="ex-again">Пройти заново</button>
-    <p class="hint">Это не диагноз, а карта: подсказка, с чего начать. Если тяжело прямо сейчас — кнопка «Накрыло» на главном экране.</p>`;
-  $("ex-body").querySelectorAll("[data-tr]").forEach(b => b.onclick = () => go("trait", +b.dataset.tr, { view: "express", result: res }));
-  const f = $("ex-focus"); if (f) f.onclick = async () => { await store.put("focus", top[0]); haptic("success"); go("trait", top[0], { view: "express", result: res }) };
-  $("ex-again").onclick = startExpress;
-}
 
 /* ---------- ЧЕРТЫ ---------- */
 async function renderTraits() {
