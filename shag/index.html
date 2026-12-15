@@ -164,7 +164,7 @@ details.more p { margin-top: 8px }
     <button class="pl s" data-go="group"><span class="i">👥</span><b>Терапевтическая группа</b><small>живые встречи</small></button>
     <button class="pl w" data-go="partners"><span class="i">🤝</span><b>Партнёры</b><small>проверенные места</small></button>
     <button class="pl sos" data-go="sos"><span class="i">🫶</span><b>Накрыло</b><small>помогите сейчас</small></button>
-    <a class="pl" id="otklik" href="https://t.me/shag_marafon_bot?start=otklik" target="_blank" rel="noopener"><span class="i">✍️</span><b>Поделиться откликом</b><small>анонимно</small></a>
+    <button class="pl" data-go="feedback"><span class="i" aria-hidden="true">✍️</span><b>Поделиться откликом</b><small>прямо в приложении</small></button>
   </div>
   <div class="card">
     <span class="label">Последние 7 дней</span>
@@ -240,8 +240,14 @@ details.more p { margin-top: 8px }
   <p class="sub">«Шаг» бесплатный и останется бесплатным. Если он вам помог, можно поддержать проект.</p>
   <a class="card lnk w" href="https://dzen.ru/id/6af6ceb262a8a4174855460b?donate=true" target="_blank" rel="noopener"><span class="i">💛</span><span><b>Поддержать «Шаг»</b><br><span class="sub">любая сумма от 50 ₽ · через Дзен</span></span><span class="go">›</span></a>
   <button class="card lnk" id="share"><span class="i">💬</span><span style="text-align:left"><b>Поделиться приложением</b><br><span class="sub">отправить ссылку на «Шаг»</span></span><span class="go">›</span></button>
-  <a class="card lnk s otk" href="https://t.me/shag_marafon_bot?start=otklik" target="_blank" rel="noopener"><span class="i">✍️</span><span><b>Поделиться откликом</b><br><span class="sub">анонимно: что откликнулось, чего не хватает</span></span><span class="go">›</span></a>
+  <button class="card lnk s" data-go="feedback"><span class="i" aria-hidden="true">✍️</span><span style="text-align:left"><b>Поделиться откликом</b><br><span class="sub">что помогло, чего не хватило</span></span><span class="go" aria-hidden="true">›</span></button>
   <button class="card lnk w" data-go="partners"><span class="i">🤝</span><span style="text-align:left"><b>Партнёры «Шага»</b><br><span class="sub">проверенные места</span></span><span class="go">›</span></button>
+</section>
+
+<section id="v-feedback" hidden>
+  <h2>Поделиться откликом</h2>
+  <iframe id="feedback-frame" title="Отклик о приложении «Шаг»" data-src="https://docs.google.com/forms/d/e/1FAIpQLSeVqlJo8DAcatX_Npsf6feTvzYqMhtsw5KhBO4M-5qIOQC0vw/viewform?embedded=true" style="width:100%;height:760px;border:0"></iframe>
+  <p class="sub"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeVqlJo8DAcatX_Npsf6feTvzYqMhtsw5KhBO4M-5qIOQC0vw/viewform" target="_blank" rel="noopener noreferrer">Открыть форму в отдельной вкладке</a></p>
 </section>
 
 <!-- ДНЕВНИК -->
@@ -808,9 +814,13 @@ async function addMonthly(p, e) {
 }
 
 /* ---------- навигация ---------- */
-const VIEWS = ["home", "diary", "evening", "traits", "test", "trait", "sos", "express", "put", "read", "group", "partners", "psychologist", "thanks"];
-const TAB_OF = { test: "traits", trait: "traits", sos: "home", express: "home", put: "home", read: "home", group: "home", partners: "home", psychologist: "home" };
+const VIEWS = ["home", "diary", "evening", "traits", "test", "trait", "sos", "express", "put", "read", "group", "partners", "psychologist", "thanks", "feedback"];
+const TAB_OF = { test: "traits", trait: "traits", sos: "home", express: "home", put: "home", read: "home", group: "home", partners: "home", psychologist: "home", feedback: "home" };
 function go(v, arg, source) {
+  if (v === "feedback") {
+    const frame = $("feedback-frame");
+    if (!frame.hasAttribute("src")) frame.src = frame.dataset.src;
+  }
   VIEWS.forEach(x => $("v-" + x).hidden = x !== v);
   document.querySelectorAll(".tabbar button").forEach(b => b.setAttribute("aria-selected", b.dataset.go === (TAB_OF[v] || v)));
   window.scrollTo(0, 0);
